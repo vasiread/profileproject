@@ -1,0 +1,61 @@
+.navbar {
+    background-color: rgb(90, 104, 233);
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: 0 10px;
+}
+
+
+.navbar .bars {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.bars .rightsidenav {
+    display: flex;
+    align-items: center;
+    margin-right: 40px;
+    gap: 20px;
+}
+
+#explore-more {
+    background-color: rgb(90, 104, 233);
+    border-radius: 10px;
+    border: none;
+    color: #fff;
+    width: 170px;
+    height: 60px;
+
+}
+
+
+.herocontent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.herocontent h2 {
+    color: #000;
+    font-size: 2.5rem;
+
+}
+
+.herocontent h2 span {
+    /* background-image: linear-gradient(blue, purple); */
+
+}
+.cardsdiv{
+    
+}
+.herocontent p {
+    font-family: "Poppins";
+    color: rgb(68, 67, 67);
+    font-size: 1.3rem;
+    width: 100%;
+    text-align: center;
+
+}

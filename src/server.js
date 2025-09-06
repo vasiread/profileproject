@@ -31,6 +31,8 @@ connectivity.connect((error) => {
     }
 });
 
+
+
 app.post("/registerdata", async (req, res) => {
     const {
         firstname,
@@ -73,6 +75,37 @@ app.post("/emailavailability", (req, res) => {
         } 
     })
     
+})
+
+app.post("/checklogin", async (req, res) => {
+    
+    const { email, password } = req.body;
+    console.log("emailpassword"+email+password)
+
+    const sqlQuery = "select * from registerinfo where email = ?";
+    console.log(email)
+    connectivity.query(sqlQuery, [email], (err, result) => {
+        if (err) {
+            console.log(err)
+        }
+        else if (result && result.length > 0) {
+           
+            const accessbcryptpassword = result[0].password;
+            bcrypt.compare(password, accessbcryptpassword , (err, match) => {
+                if (err) {
+                    console.log(err)
+                }
+                else if (match) {
+                    console.log("Login Successfull") 
+                    res.json(result) 
+                } else {
+                    console.log("Login Failed")
+                }
+                
+            })
+            
+        }
+    })
 })
 
 app.listen(PORT, () => {
